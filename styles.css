@@ -1,0 +1,435 @@
+/* Paycheck Engine — v0.1
+   Calm, warm, executive-briefing feel. One accent. No gradients. */
+
+:root {
+  --ivory: #F6F2EA;
+  --paper: #FFFDF8;
+  --ink: #26231F;
+  --ink-soft: #5C564E;
+  --ink-faint: #8E877C;
+  --rule: #E6DFD2;
+  --accent: #2F5A4C;        /* deep, quiet green */
+  --accent-hover: #264A3E;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+           Charter, "Bitstream Charter", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+          Helvetica, Arial, sans-serif;
+
+  --radius: 18px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, p { margin: 0; }
+
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 28px 48px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+
+/* ---------- Masthead ---------- */
+
+.masthead { margin-bottom: 88px; }
+
+.wordmark {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ---------- Briefing ---------- */
+
+.briefing { margin-bottom: 40px; }
+
+.greeting {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 6vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+
+.subtext {
+  margin-top: 14px;
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+}
+
+.lede {
+  margin-top: 48px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ---------- Card ---------- */
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(38, 35, 31, .04), 0 8px 24px rgba(38, 35, 31, .04);
+}
+
+.card-body {
+  padding: 44px 44px 40px;
+  transition: opacity .22s var(--ease), transform .22s var(--ease);
+}
+
+.card-body.is-leaving {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.role {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.625rem, 4.2vw, 2rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.company {
+  margin-top: 10px;
+  font-size: 1.0625rem;
+  color: var(--ink);
+}
+
+.details {
+  margin-top: 4px;
+  color: var(--ink-soft);
+}
+
+.dot { margin: 0 .4em; color: var(--ink-faint); }
+
+.deadline {
+  margin-top: 18px;
+  font-size: .9375rem;
+  color: var(--ink-soft);
+}
+
+.deadline span { color: var(--ink); font-weight: 500; }
+
+/* ---------- Reason ---------- */
+
+.reason {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+}
+
+.reason-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.reason-text {
+  margin-top: 10px;
+  color: var(--ink);
+}
+
+.matched-label { color: var(--ink-soft); margin-right: .25em; }
+
+/* ---------- Actions ---------- */
+
+.actions {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: background-color .18s var(--ease), color .18s var(--ease),
+              border-color .18s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 30px;
+  background: var(--accent);
+  color: var(--paper);
+  border: 1px solid var(--accent);
+}
+
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+.secondary {
+  display: flex;
+  gap: 4px;
+}
+
+.btn-quiet {
+  min-height: 44px;
+  padding: 0 14px;
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid transparent;
+}
+
+.btn-quiet:hover { color: var(--ink); background: rgba(38, 35, 31, .045); }
+
+.btn-quiet[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--rule);
+}
+
+/* ---------- Quiet footer lines ---------- */
+
+.waiting {
+  margin-top: 28px;
+  text-align: center;
+  font-size: .9375rem;
+  color: var(--ink-faint);
+}
+
+.receipt {
+  margin-top: 96px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+  font-size: 12.5px;
+  letter-spacing: .02em;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Clear state (after the last opportunity) ---------- */
+
+.clear {
+  padding: 56px 44px;
+  text-align: center;
+}
+
+.clear-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.625rem;
+  color: var(--ink);
+}
+
+.clear-text {
+  margin-top: 8px;
+  color: var(--ink-soft);
+}
+
+/* ---------- About this prototype ---------- */
+
+.about {
+  margin-top: 72px;
+  font-size: .9375rem;
+}
+
+.about-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.about-list { margin: 24px 0 0; }
+
+.about-list > div {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 4px 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.about-list dt {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.about-list dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* ---------- Job detail (modal) ---------- */
+
+.detail {
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgba(38, 35, 31, .14);
+  overflow: auto;
+}
+
+.detail::backdrop {
+  background: rgba(38, 35, 31, .28);
+}
+
+.detail[open] { animation: rise .24s var(--ease); }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.detail-inner { padding: 40px 40px 36px; }
+
+.detail-kicker {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.detail-role {
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 4vw, 1.875rem);
+  line-height: 1.2;
+}
+
+.detail-role:focus { outline: none; }
+
+.facts {
+  margin: 24px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts dt {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  font-weight: 500;
+}
+
+.detail-section { margin-top: 28px; }
+
+.detail-text {
+  margin-top: 10px;
+  color: var(--ink-soft);
+}
+
+.surfaced {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.surfaced li {
+  position: relative;
+  padding-left: 18px;
+  margin-top: 6px;
+  color: var(--ink);
+}
+
+.surfaced li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: .7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.detail-actions { margin-top: 36px; }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 560px) {
+  .page { padding: 28px 20px 36px; }
+  .masthead { margin-bottom: 56px; }
+  .lede { margin-top: 36px; }
+  .briefing { margin-bottom: 28px; }
+
+  .card-body { padding: 32px 24px 24px; }
+  .reason { margin-top: 28px; padding-top: 22px; }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .btn-primary { width: 100%; min-height: 52px; }
+
+  .secondary { justify-content: space-between; }
+  .btn-quiet { flex: 1; }
+
+  .receipt { margin-top: 64px; }
+  .clear { padding: 44px 24px; }
+
+  .about { margin-top: 56px; }
+  .about-list > div { grid-template-columns: 1fr; }
+
+  .detail-inner { padding: 32px 24px 24px; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .detail-actions .btn-primary { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-body, .btn { transition: none; }
+  .detail[open] { animation: none; }
+}
