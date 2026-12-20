@@ -1,1 +1,123 @@
-The full contents of `index.html` are now on your clipboard, and the file wasn't changed. I checked the clipboard against the file and they match: both are 4,684 characters. The file is 4,696 bytes on disk because a few characters like `·` and `→` take more than one byte each.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F2EA">
+  <meta name="description" content="Paycheck Engine: a prototype that protects a job seeker's attention by surfacing one opportunity at a time. Portfolio demo with fictional sample data.">
+  <title>Paycheck Engine</title>
+  <!-- Empty inline icon: stops the browser requesting /favicon.ico from the site root. -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+
+    <header class="masthead">
+      <span class="wordmark">Paycheck Engine</span>
+    </header>
+
+    <main>
+      <section class="briefing" aria-labelledby="greeting">
+        <h1 id="greeting" class="greeting">Good morning, Walker.</h1>
+        <p class="subtext">I've handled the job alerts.</p>
+        <p class="lede" id="lede">1 opportunity deserves your attention.</p>
+      </section>
+
+      <article class="card" id="card" aria-live="polite">
+        <div class="card-body" id="card-body">
+          <h2 class="role" id="role">Growth Strategy Analyst</h2>
+          <p class="company" id="company">Saguaro Lantern Co.</p>
+          <p class="details">
+            <span id="location">Phoenix, AZ</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span id="type">Full-Time</span>
+          </p>
+          <p class="deadline">Deadline: <span id="deadline">Dec 28</span></p>
+
+          <div class="reason">
+            <h3 class="reason-label">Why I brought this to you</h3>
+            <p class="reason-text">
+              <span class="matched-label">Matched:</span>
+              <span id="matched">strategy · analysis · AI/business</span>
+            </p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="view" aria-haspopup="dialog">View job</button>
+            <div class="secondary">
+              <button type="button" class="btn btn-quiet" id="skip">Skip</button>
+              <button type="button" class="btn btn-quiet" id="save" aria-pressed="false">Save</button>
+              <button type="button" class="btn btn-quiet" id="next">Next <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <p class="waiting" id="waiting">I'll hold the rest.</p>
+    </main>
+
+    <div class="receipt">
+      <p>Today: 86 reviewed <span aria-hidden="true">·</span> 73 filtered <span aria-hidden="true">·</span> 13 retained</p>
+    </div>
+
+    <section class="about" aria-labelledby="about-title">
+      <h2 class="about-title" id="about-title">About this prototype</h2>
+      <dl class="about-list">
+        <div>
+          <dt>The problem</dt>
+          <dd>Job alerts across multiple platforms can create information overload rather than reduce it.</dd>
+        </div>
+        <div>
+          <dt>The approach</dt>
+          <dd>Paycheck Engine is an AI-assisted workflow prototype designed to normalize, filter and prioritize opportunities before they reach the user.</dd>
+        </div>
+        <div>
+          <dt>Design principle</dt>
+          <dd>Nothing lands on the user's desk until it deserves to be there.</dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd>Prototype in development.</dd>
+        </div>
+        <div>
+          <dt>Tools</dt>
+          <dd>n8n · HTML · CSS · JavaScript · AI-assisted development</dd>
+        </div>
+      </dl>
+    </section>
+
+  </div>
+
+  <!-- Sample job detail (fictional data, filled in by script.js) -->
+  <dialog class="detail" id="detail" aria-labelledby="d-role">
+    <div class="detail-inner">
+      <p class="detail-kicker">Sample opportunity · Fictional data</p>
+      <h2 class="detail-role" id="d-role" tabindex="-1" autofocus></h2>
+      <p class="company" id="d-company"></p>
+
+      <dl class="facts">
+        <div><dt>Location</dt><dd id="d-location"></dd></div>
+        <div><dt>Type</dt><dd id="d-type"></dd></div>
+        <div><dt>Deadline</dt><dd id="d-deadline"></dd></div>
+      </dl>
+
+      <div class="detail-section">
+        <h3 class="reason-label">About the role</h3>
+        <p class="detail-text" id="d-description"></p>
+      </div>
+
+      <div class="detail-section">
+        <h3 class="reason-label">Why Paycheck Engine surfaced this</h3>
+        <ul class="surfaced" id="d-surfaced"></ul>
+      </div>
+
+      <div class="detail-actions">
+        <button type="button" class="btn btn-primary" id="back">Back to briefing</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
